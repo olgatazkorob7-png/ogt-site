@@ -28,7 +28,7 @@
 <link rel="preload" href="assets/fonts/inter-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/manrope-cyrillic-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/fonts.css?v=20261126-14">
-<link rel="stylesheet" href="assets/css/styles.css?v=20261201-5">
+<link rel="stylesheet" href="assets/css/styles.css?v=20261201-6">
 <script src="assets/js/site.js?v=20261201-3" defer></script>
 <script type="module" src="assets/js/quiz.js?v=20261201-3"></script>
 <script type="application/ld+json">
@@ -164,9 +164,10 @@
             <span class="business-scenario-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M9 10h6M9 14h4"/></svg></span>
             <span class="business-scenario-tag">Интернет-магазины и услуги</span>
           </div>
-          <h3>AI-консультант по RAG-базе знаний</h3>
+          <h3>AI-консультант по вашим документам</h3>
           <p class="business-scenario-problem">Покупатели уточняют совместимость, сроки доставки и правила возврата, а менеджеры тратят время на однотипные ответы.</p>
-          <div class="business-scenario-solution"><strong>Решение:</strong> Загружаем ваши документы, регламенты и каталог в RAG-базу — ассистент на сайте или в Telegram находит точный ответ и показывает первоисточник.</div>
+          <div class="business-scenario-solution"><strong>Решение:</strong> Загружаем ваши документы, регламенты и каталог в базу знаний (RAG) — ассистент на сайте или в Telegram находит точный ответ и показывает первоисточник.</div>
+          <p class="business-scenario-result"><strong>Результат:</strong> покупатель получает ответ сразу, а менеджеры меньше отвлекаются на однотипные вопросы.</p>
           <dl class="business-scenario-meta">
             <div><dt>Срок</dt><dd>2–3 недели</dd></div>
             <div><dt>Бюджет</dt><dd>от 35 000 <span class="ruble">₽</span></dd></div>
@@ -181,6 +182,7 @@
           <h3>Квалификация заявок 24/7</h3>
           <p class="business-scenario-problem">Обращения с сайта, Авито и мессенджеров приходят вечером и в выходные и ждут ответа до утра.</p>
           <div class="business-scenario-solution"><strong>Решение:</strong> Бот задаёт 3–4 уточняющих вопроса, отсекает спам и передаёт менеджеру структурированную карточку лида.</div>
+          <p class="business-scenario-result"><strong>Результат:</strong> обращение получает первый ответ в любое время, а менеджер утром начинает с готовой карточки, а не с расспросов.</p>
           <dl class="business-scenario-meta">
             <div><dt>Срок</dt><dd>3–7 дней</dd></div>
             <div><dt>Бюджет</dt><dd>от 25 000 <span class="ruble">₽</span></dd></div>
@@ -194,7 +196,8 @@
           </div>
           <h3>Интеграции и обработка файлов</h3>
           <p class="business-scenario-problem">Записи встреч, заявки из разных каналов и внутренние процессы требуют ручной сортировки и сборки в одну систему.</p>
-          <div class="business-scenario-solution"><strong>Решение:</strong> Серверная очередь или API-связка автоматически обрабатывает файлы, сохраняет результат и отправляет уведомления.</div>
+          <div class="business-scenario-solution"><strong>Решение:</strong> Сервис сам принимает файлы и заявки, обрабатывает их, сохраняет результат в нужную систему и присылает уведомление.</div>
+          <p class="business-scenario-result"><strong>Результат:</strong> меньше ручной работы с файлами и переносом данных из одной системы в другую.</p>
           <dl class="business-scenario-meta">
             <div><dt>Срок</dt><dd>7–14 дней</dd></div>
             <div><dt>Бюджет</dt><dd>от 25 000 <span class="ruble">₽</span></dd></div>
@@ -215,6 +218,11 @@
           <li>OpenAI / Gemini</li>
           <li>REST API · Webhook</li>
         </ul>
+      </div>
+
+      <div class="section-cta" data-reveal data-reveal-delay="80">
+        <p><strong>Узнали свою задачу?</strong> Опишите её в двух строках — свяжемся в течение 1 рабочего дня.</p>
+        <a href="#contact" class="section-cta-btn" data-goal="cta_click">Обсудить проект</a>
       </div>
     </div>
   </section>
@@ -287,7 +295,8 @@
             <a class="case-button--secondary" href="https://github.com/olgatazkorob7-png/tropa-document-consultant" target="_blank" rel="noopener noreferrer">Код на GitHub <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
           </div>
           <p class="case-tech-links">Резервное демо: <a href="https://ai.studio/apps/44ad70b3-39d6-491b-8838-77b6cf7378a2" target="_blank" rel="noopener noreferrer">открыть в Google AI Studio</a> (если нужен вход через Google-аккаунт)</p>
-          <p class="case-host-note">Демонстрационный проект: коммерческие метрики пока не измерялись; в рабочей версии подключаются каталог и CRM заказчика. Сервер на Render бесплатный — просыпается ~40–50 сек при первом запросе.</p>
+          <p class="case-demo-fallback"><strong>Если демо не открылось.</strong> Оно размещено на бесплатном зарубежном сервере Render: просыпается 40–50 секунд, а из некоторых сетей в России может не открываться совсем. В этом случае посмотрите <a href="#tropa-evidence">разбор ответа на контрольном вопросе</a> ниже и код на GitHub, а на созвоне я покажу демо вживую.</p>
+          <p class="case-host-note">Демонстрационный проект: коммерческие метрики пока не измерялись; в рабочей версии подключаются каталог и CRM заказчика.</p>
         </div>
       </div>
 
@@ -467,6 +476,11 @@
         <li class="process-step" data-reveal data-reveal-delay="140"><span class="step-number" aria-hidden="true">03</span><h3>Разработка и проверка</h3><p>Показываю промежуточные версии и тестируем решение на ваших реальных сценариях и контрольных вопросах.</p><span class="process-output">Итог: рабочая версия для приёмки</span></li>
         <li class="process-step" data-reveal data-reveal-delay="210"><span class="step-number" aria-hidden="true">04</span><h3>Запуск и передача</h3><p>Разворачиваем на сервере, передаю исходный код, доступы, инструкции и чек из «Мой налог».</p><span class="process-output">Итог: код у вас без привязки ко мне</span></li>
       </ol>
+
+      <div class="section-cta" data-reveal data-reveal-delay="80">
+        <p><strong>Начнём с первого шага?</strong> Разбор задачи и вилка бюджета — бесплатно, готовое ТЗ не нужно.</p>
+        <a href="#contact" class="section-cta-btn" data-goal="cta_click">Обсудить проект</a>
+      </div>
     </div>
   </section>
 
