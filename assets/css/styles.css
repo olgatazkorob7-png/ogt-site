@@ -243,11 +243,34 @@ section[id] { scroll-margin-top: 104px; }
 .hero-audience strong { font-weight: 700; color: #143628; }
 .hero-desc-premium {
   max-width: 540px;
-  margin: 0 0 26px;
+  margin: 0 0 18px;
   color: var(--text-muted);
   font-size: 15.5px;
   line-height: 1.68;
 }
+.hero-price {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 0 0 20px;
+  color: var(--text-muted);
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+.hero-price strong {
+  color: var(--text-main);
+  font: 800 24px/1.2 var(--font-heading);
+  letter-spacing: -0.5px;
+  white-space: nowrap;
+}
+.hero-price a {
+  color: var(--accent-link);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.hero-price a:hover { color: var(--accent-emerald-dark); }
 .hero-actions-premium {
   display: flex;
   align-items: center;
@@ -2010,7 +2033,9 @@ section[id] { scroll-margin-top: 104px; }
   .premium-hero .hero-container { padding-inline: 18px; gap: 24px; }
   .hero-title-premium { font-size: clamp(29px, 8vw, 38px); letter-spacing: -1px; }
   .hero-audience { font-size: 15px; }
-  .hero-desc-premium { font-size: 14.5px; margin-bottom: 22px; }
+  .hero-desc-premium { font-size: 14.5px; margin-bottom: 16px; }
+  .hero-price { margin-bottom: 18px; font-size: 14px; }
+  .hero-price strong { font-size: 22px; }
   .hero-visual-panel { max-width: 100%; padding: 12px; }
   .hero-trust-bar { margin-top: 28px; padding-top: 18px; gap: 10px; }
 

@@ -304,7 +304,10 @@ export function initQuickForm(root = document) {
       form.querySelectorAll('.quick-field, .quick-consent, .quick-submit, .quick-hint').forEach(el => { el.hidden = true; });
       success.hidden = false;
       success.focus({ preventScroll: true });
-      try { globalThis.trackGoal?.('form_success'); } catch { /* см. выше */ }
+      // form_submit — общая цель «заявка принята» для обеих форм; quick_form_success отделяет быструю форму.
+      for (const name of ['form_success', 'form_submit', 'quick_form_success']) {
+        try { globalThis.trackGoal?.(name); } catch { /* см. выше */ }
+      }
     } catch (error) {
       const messages = {
         'rate-limit': 'Сервис просит подождать. Можно написать напрямую в Telegram.',
