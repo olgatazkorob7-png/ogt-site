@@ -232,4 +232,100 @@ export function initQuiz(root = document) {
   quiz.dataset.enhanced = 'true';
 }
 
-if (typeof document !== 'undefined') initQuiz(document);
+/**
+ * Короткая форма в блоке «Стоимость». Отдельная от основной заявки:
+ * те же правила валидации и тот же сервис, но без вопросов квалификации.
+ */
+export function initQuickForm(root = document) {
+  const form = root.getElementById('quick-request-form');
+  if (!form || typeof globalThis.fetch !== 'function') return;
+  const submit = root.getElementById('quick-submit');
+  const label = root.getElementById('quick-submit-label');
+  const success = root.getElementById('quick-success');
+  const submitError = root.getElementById('quick-submit-error');
+  const contact = form.elements.namedItem('contact');
+  const nameField = form.elements.namedItem('name');
+  const privacy = form.elements.namedItem('privacy');
+  const gotcha = form.elements.namedItem('_gotcha');
+  const loadedAt = Date.now();
+  let busy = false;
+
+  const showError = (field, text) => {
+    const node = root.getElementById(`quick-${field}-error`);
+    if (!node) return;
+    node.textContent = text;
+    node.hidden = !text;
+    const input = form.querySelector(`[name="${field}"]`);
+    if (input) {
+      if (text) input.setAttribute('aria-invalid', 'true');
+      else input.removeAttribute('aria-invalid');
+    }
+  };
+
+  form.addEventListener('input', event => {
+    if (['name', 'contact', 'privacy'].includes(event.target.name)) showError(event.target.name, '');
+  });
+  form.addEventListener('change', event => {
+    if (event.target.name === 'privacy') showError('privacy', '');
+  });
+
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (busy) return;
+    if (gotcha && String(gotcha.value || '').trim() !== '') return;
+    if (Date.now() - loadedAt < 1500) {
+      submitError.textContent = 'Подождите пару секунд и нажмите «Отправить» снова.';
+      submitError.hidden = false;
+      submitError.focus();
+      return;
+    }
+    let firstInvalid = null;
+    if (!isValidContact(contact.value)) {
+      showError('contact', 'Укажите email, @username, ссылку t.me/username или номер телефона.');
+      firstInvalid ||= contact;
+    } else showError('contact', '');
+    if (!privacy.checked) {
+      showError('privacy', 'Для отправки нужно согласие на обработку данных.');
+      firstInvalid ||= privacy;
+    } else showError('privacy', '');
+    if (firstInvalid) { firstInvalid.focus(); return; }
+
+    contact.value = contact.value.trim();
+    if (nameField) nameField.value = nameField.value.trim();
+    const data = new FormData(form);
+    busy = true;
+    submit.disabled = true;
+    submit.classList.add('is-busy');
+    label.textContent = 'Отправляем…';
+    submitError.hidden = true;
+    try {
+      try { globalThis.trackGoal?.('form_attempt'); } catch { /* статистика не блокирует заявку */ }
+      await sendLead(form.action, data);
+      form.querySelectorAll('.quick-field, .quick-consent, .quick-submit, .quick-hint').forEach(el => { el.hidden = true; });
+      success.hidden = false;
+      success.focus({ preventScroll: true });
+      try { globalThis.trackGoal?.('form_success'); } catch { /* см. выше */ }
+    } catch (error) {
+      const messages = {
+        'rate-limit': 'Сервис просит подождать. Можно написать напрямую в Telegram.',
+        rejected: 'Сервис вернул ошибку. Попробуйте позже или напишите в Telegram.',
+        unconfirmed: 'Не удалось подтвердить приём. Напишите в Telegram или повторите.',
+        timeout: 'Подтверждение не пришло. Возможно, заявка уже дошла — проверьте Telegram.',
+        network: 'Нет связи с сервисом. Проверьте интернет или напишите в Telegram.',
+      };
+      submitError.textContent = messages[error.code] || messages.network;
+      submitError.hidden = false;
+      submitError.focus();
+      busy = false;
+      submit.disabled = false;
+      submit.classList.remove('is-busy');
+      label.textContent = 'Отправить';
+    }
+  });
+  form.noValidate = true;
+}
+
+if (typeof document !== 'undefined') {
+  initQuiz(document);
+  initQuickForm(document);
+}
