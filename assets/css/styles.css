@@ -963,7 +963,7 @@ section[id] { scroll-margin-top: 104px; }
   background: #cfe3d2;
 }
 .bot-shot a:focus-visible { outline-color: var(--accent-honey-btn); }
-.bot-shot img { display: block; width: 100%; height: auto; aspect-ratio: 720 / 1164; }
+.bot-shot img { display: block; width: 100%; height: auto; aspect-ratio: 720 / 996; }
 .bot-shot figcaption { margin-top: 9px; color: #c4e1d2; font-size: 12px; line-height: 1.45; }
 .bot-shot figcaption span { margin-right: 4px; color: #bdf0d5; font-weight: 700; }
 
