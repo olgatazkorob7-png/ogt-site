@@ -53,25 +53,20 @@ export function initQuiz(root = document) {
   const form = root.getElementById('project-quiz');
   if (!form || typeof globalThis.fetch !== 'function' || typeof AbortController !== 'function') return;
   const quiz = form.closest('.lead-quiz') || form;
-  const steps = [...form.querySelectorAll('[data-quiz-step]')];
-  const next = root.getElementById('quiz-next');
-  const back = root.getElementById('quiz-back');
   const submit = root.getElementById('quiz-submit');
   const submitLabel = root.getElementById('quiz-submit-label');
   const errorBox = root.getElementById('quiz-submit-error');
   const success = root.getElementById('quiz-success');
-  const progress = form.querySelector('[role="progressbar"]');
-  const progressText = root.getElementById('quiz-step-text');
-  const progressFill = root.getElementById('quiz-progress-fill');
-  const summary = root.getElementById('quiz-summary');
   const prefillBanner = root.getElementById('quiz-prefill-banner');
-  const titles = ['формат', 'задача', 'контакт'];
+  const qualify = root.getElementById('quiz-qualify');
+  const channelField = form.querySelector('[name="channel"]');
+  const taskField = form.querySelector('[name="task"]');
   const contact = form.elements.namedItem('contact');
+  const nameField = form.elements.namedItem('name');
   const message = form.elements.namedItem('message');
   const privacy = form.elements.namedItem('privacy');
   const gotcha = form.elements.namedItem('_gotcha');
   const loadedAt = Date.now();
-  let current = 0;
   let submitting = false;
   let completed = false;
   let started = false;
@@ -83,45 +78,9 @@ export function initQuiz(root = document) {
   function markStarted() {
     if (!started) { started = true; goal('quiz_start'); }
   }
-  function focusQuizStep() {
-    const target = completed ? success : steps[current].querySelector('legend');
-    target.focus({ preventScroll: true });
-    if (typeof quiz.getBoundingClientRect === 'function' && typeof quiz.scrollIntoView === 'function') {
-      const rect = quiz.getBoundingClientRect();
-      const vh = globalThis.innerHeight || 800;
-      if (rect.top < 96 || rect.top > vh * 0.65) {
-        const reduced = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-        quiz.scrollIntoView({ block: 'start', behavior: reduced ? 'auto' : 'smooth' });
-      }
-    }
-  }
-  function showStep(index, focus = true) {
-    current = index;
-    steps.forEach((step, i) => { step.hidden = i !== current; });
-    back.hidden = current === 0;
-    next.hidden = current === steps.length - 1;
-    submit.hidden = current !== steps.length - 1;
-    progressText.textContent = `Шаг ${current + 1} из ${steps.length}`;
-    progress.setAttribute('aria-valuenow', String(current + 1));
-    progress.setAttribute('aria-valuetext', `${progressText.textContent}: ${titles[current]}`);
-    progressFill.style.width = `${((current + 1) / steps.length) * 100}%`;
-    if (current === 2) {
-      const data = new FormData(form);
-      const checkedChannel = form.querySelector('[name="channel"]:checked');
-      const channelLabel = checkedChannel?.closest?.('.quiz-option')?.querySelector('strong')?.textContent
-        || data.get('channel')
-        || 'не выбран';
-      summary.textContent = `Формат: ${channelLabel}. Задача: ${data.get('task') || 'не выбрана'}.`;
-      summary.hidden = false;
-    }
-    if (prefillBanner && current !== 0) {
-      prefillBanner.hidden = true;
-      prefillBanner.textContent = '';
-    }
-    if (focus) focusQuizStep();
-  }
   function showFieldError(name, text) {
     const node = root.getElementById(`quiz-${name}-error`);
+    if (!node) return;
     node.textContent = text;
     node.hidden = !text;
     form.querySelectorAll(`[name="${name}"]`).forEach(input => {
@@ -129,55 +88,44 @@ export function initQuiz(root = document) {
       else input.removeAttribute('aria-invalid');
     });
   }
-  function validateStep(index) {
+  /** Only two things are required: a valid contact and consent. Name and qualification are optional. */
+  function validate() {
     let firstInvalid = null;
     const fail = (name, text) => {
       showFieldError(name, text);
       firstInvalid ||= form.querySelector(`[name="${name}"]`);
     };
-    if (index < 2) {
-      const name = index === 0 ? 'channel' : 'task';
-      if (!form.querySelector(`[name="${name}"]:checked`)) fail(name, 'Выберите один из вариантов. Если сомневаетесь, подойдёт последний.');
-      else showFieldError(name, '');
-    } else {
-      if (!isValidContact(contact.value)) fail('contact', 'Укажите email, @username, ссылку t.me/username или номер телефона.');
-      else showFieldError('contact', '');
-      if (message.value.length > 1500) fail('message', 'Сократите описание до 1500 символов.');
-      else if (hasExcessiveLinks(message.value)) fail('message', 'Укажите описание задачи своими словами без массовых ссылок.');
-      else showFieldError('message', '');
-      if (!privacy.checked) fail('privacy', 'Для отправки нужно согласие на обработку данных заявки.');
-      else showFieldError('privacy', '');
-    }
+    if (nameField.value.length > 80) fail('name', 'Сократите имя до 80 символов.');
+    else showFieldError('name', '');
+    if (!isValidContact(contact.value)) fail('contact', 'Укажите email, @username, ссылку t.me/username или номер телефона.');
+    else showFieldError('contact', '');
+    if (message.value.length > 1500) fail('message', 'Сократите описание до 1500 символов.');
+    else if (hasExcessiveLinks(message.value)) fail('message', 'Укажите описание задачи своими словами без массовых ссылок.');
+    else showFieldError('message', '');
+    if (!privacy.checked) fail('privacy', 'Для отправки нужно согласие на обработку данных заявки.');
+    else showFieldError('privacy', '');
     if (firstInvalid) {
-      if (current !== index) showStep(index);
       firstInvalid.focus();
       return false;
     }
     return true;
   }
-  function advance() {
-    if (submitting || completed || current >= 2) return;
-    markStarted();
-    if (validateStep(current)) {
-      showStep(current + 1);
-      goal(`quiz_step_${current + 1}`);
-    }
-  }
   function setBusy(value) {
     submitting = value;
     quiz.setAttribute('aria-busy', String(value));
-    steps.forEach(step => { step.disabled = value; });
-    [back, next, submit].forEach(button => { button.disabled = value; });
-    submitLabel.textContent = value ? 'Отправляем…' : 'Отправить на оценку';
+    form.querySelectorAll('fieldset').forEach(field => { field.disabled = value; });
+    if (submit) submit.disabled = value;
+    submitLabel.textContent = value ? 'Отправляем…' : 'Отправить';
   }
-  function selectRadio(name, value) {
-    if (!value) return null;
-    const match = [...form.querySelectorAll(`input[name="${name}"]`)].find(input => input.value === value);
+  function selectRadio(field, value) {
+    if (!field || !value) return null;
+    const match = [...form.querySelectorAll(`input[name="${field.name}"]`)].find(input => input.value === value);
     if (!match) return null;
     match.checked = true;
-    showFieldError(name, '');
+    showFieldError(field.name, '');
     return match;
   }
+  /** Buttons across the page preset the optional questions — the visitor only needs to add a contact. */
   function applyPrefill({ channel = '', task = '', note = '' }) {
     if (submitting) return;
     if (completed) {
@@ -193,30 +141,24 @@ export function initQuiz(root = document) {
       if (prevAuto) prevAuto.checked = false;
       lastAutoChannel = '';
     }
-    const channelMatch = selectRadio('channel', channel);
-    if (channelMatch) lastAutoChannel = channel;
-    const taskMatch = selectRadio('task', task);
+    if (selectRadio(channelField, channel)) lastAutoChannel = channel;
+    selectRadio(taskField, task);
     if (message && (message.value.trim() === '' || message.value === lastAutoNote)) {
       message.value = note;
       lastAutoNote = note;
       showFieldError('message', '');
     }
-    if (channelMatch && taskMatch) {
-      if (prefillBanner) prefillBanner.hidden = true;
-      showStep(2, false);
-      steps[2]?.querySelector('legend')?.focus({ preventScroll: true });
-    } else if (taskMatch) {
-      const taskLabel = taskMatch.closest?.('.quiz-option')?.querySelector('strong')?.textContent || task;
-      if (prefillBanner) {
-        prefillBanner.textContent = `Выбрана задача: «${taskLabel}». Укажите площадку ниже и нажмите «Далее».`;
-        prefillBanner.hidden = false;
-      }
-      showStep(0, false);
-      steps[0]?.querySelector('legend')?.focus({ preventScroll: true });
-    } else if (channelMatch) {
-      if (prefillBanner) prefillBanner.hidden = true;
-      showStep(1, false);
-      steps[1]?.querySelector('legend')?.focus({ preventScroll: true });
+    if (qualify && (channel || task || note)) qualify.open = true;
+    if (prefillBanner) {
+      const checkedTask = form.querySelector('input[name="task"]:checked');
+      const checkedChannel = form.querySelector('input[name="channel"]:checked');
+      const taskLabel = checkedTask?.closest?.('.quiz-option')?.querySelector('strong')?.textContent;
+      const channelLabel = checkedChannel?.closest?.('.quiz-option')?.querySelector('strong')?.textContent;
+      const picked = [taskLabel && `задача: «${taskLabel}»`, channelLabel && `площадка: ${channelLabel}`].filter(Boolean);
+      prefillBanner.textContent = picked.length
+        ? `Уже выбрано — ${picked.join(', ')}. Осталось указать контакт и нажать «Отправить».`
+        : '';
+      prefillBanner.hidden = picked.length === 0;
     }
   }
   root.querySelectorAll('[data-quiz-task], [data-quiz-channel]').forEach(trigger => {
@@ -231,44 +173,34 @@ export function initQuiz(root = document) {
       quiz.scrollIntoView?.({ block: 'start', behavior: reduced ? 'auto' : 'smooth' });
     });
   });
-  next.addEventListener('click', advance);
-  back.addEventListener('click', () => {
-    if (!submitting && current > 0) { errorBox.hidden = true; showStep(current - 1); }
-  });
-  form.addEventListener('keydown', event => {
-    if (event.key === 'Enter' && !event.isComposing && current < 2 && event.target.matches('input[type="radio"]')) {
-      event.preventDefault();
-      advance();
-    }
-  });
   form.addEventListener('input', event => {
     const name = event.target.name;
-    if (['channel', 'task', 'contact', 'message', 'privacy'].includes(name)) showFieldError(name, '');
+    if (['name', 'contact', 'message', 'privacy'].includes(name)) showFieldError(name, '');
     if (name === 'message' && event.target.value !== lastAutoNote) lastAutoNote = '';
   });
   form.addEventListener('change', event => {
     if (event.target.matches('input[type="radio"]')) {
       markStarted();
       if (event.target.name === 'channel') lastAutoChannel = '';
-      if (event.target.name === 'task' && prefillBanner) prefillBanner.hidden = true;
+      if (prefillBanner) prefillBanner.hidden = true;
     }
+    if (event.target.name === 'privacy') showFieldError('privacy', '');
   });
+  contact.addEventListener('focus', markStarted, { once: true });
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (submitting || completed) return;
     if (gotcha && String(gotcha.value || '').trim() !== '') return;
-    if (current < 2) { advance(); return; }
     if (Date.now() - loadedAt < 1500) {
-      errorBox.textContent = 'Пожалуйста, подождите пару секунд и нажмите «Отправить на оценку» снова.';
+      errorBox.textContent = 'Пожалуйста, подождите пару секунд и нажмите «Отправить» снова.';
       errorBox.hidden = false;
       errorBox.focus();
       return;
     }
-    for (let index = 0; index < steps.length; index++) {
-      if (!validateStep(index)) return;
-    }
+    if (!validate()) return;
     contact.value = contact.value.trim();
-    const data = new FormData(form); // Capture before disabling fields; all step answers are retained.
+    if (nameField) nameField.value = nameField.value.trim();
+    const data = new FormData(form);
     errorBox.hidden = true;
     setBusy(true);
     goal('form_attempt');
@@ -277,7 +209,8 @@ export function initQuiz(root = document) {
       completed = true;
       form.hidden = true;
       success.hidden = false;
-      focusQuizStep();
+      success.focus({ preventScroll: true });
+      success.scrollIntoView?.({ block: 'start', behavior: 'smooth' });
       goal('form_success');
       goal('form_submit'); // Existing goal is now recorded only after confirmed acceptance.
     } catch (error) {
@@ -297,7 +230,6 @@ export function initQuiz(root = document) {
   });
   form.noValidate = true;
   quiz.dataset.enhanced = 'true';
-  form.querySelector('.quiz-progress').hidden = false;
-  showStep(0, false);
 }
+
 if (typeof document !== 'undefined') initQuiz(document);
