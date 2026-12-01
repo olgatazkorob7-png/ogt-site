@@ -28,7 +28,7 @@
 <link rel="preload" href="assets/fonts/inter-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/manrope-cyrillic-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/fonts.css?v=20261126-14">
-<link rel="stylesheet" href="assets/css/styles.css?v=20261201-3">
+<link rel="stylesheet" href="assets/css/styles.css?v=20261201-4">
 <script src="assets/js/site.js?v=20261201-3" defer></script>
 <script type="module" src="assets/js/quiz.js?v=20261201-3"></script>
 <script type="application/ld+json">
@@ -375,13 +375,22 @@
         </div>
         <div class="featured-grid">
           <article class="featured-case" id="b2b-case" aria-labelledby="b2b-title" data-featured-case data-reveal data-reveal-delay="0">
-            <div class="project-visual project-visual--code" role="img" aria-label="Схема B2B-прототипа по коду: запрос в Telegram, вызов get_crm_leads, ответ Gemini">
-              <p class="visual-label">Схема по коду · Telegram + Function Calling</p>
-              <ol class="tool-flow" aria-hidden="true">
-                <li><span>01</span><div><strong>Запрос в Telegram</strong><small>«Дай сводку по лидам»</small></div></li>
-                <li><span>02</span><div><code>get_crm_leads()</code><small>Управляемый вызов функции с данными</small></div></li>
-                <li><span>03</span><div><strong>Готовая сводка в чате</strong><small>Черновик ответа без входа в CRM</small></div></li>
-              </ol>
+            <div class="project-visual project-visual--code project-visual--shots">
+              <p class="visual-label">Скриншоты из Telegram · тестовые данные</p>
+              <div class="bot-shots" role="group" aria-label="Два скриншота переписки с ботом">
+                <figure class="bot-shot">
+                  <a href="assets/img/b2b-bot-request.webp" target="_blank" rel="noopener noreferrer">
+                    <img src="assets/img/b2b-bot-request.webp" width="720" height="1164" loading="lazy" decoding="async" alt="Переписка в Telegram: бот перечисляет, что умеет, — сводку по лидам из CRM и письма клиентам; менеджер пишет «Напиши письмо Ивану, он хочет скидку»">
+                  </a>
+                  <figcaption><span>01</span> Менеджер пишет задачу обычным текстом</figcaption>
+                </figure>
+                <figure class="bot-shot">
+                  <a href="assets/img/b2b-bot-draft.webp" target="_blank" rel="noopener noreferrer">
+                    <img src="assets/img/b2b-bot-draft.webp" width="720" height="1164" loading="lazy" decoding="async" alt="Ответ бота в Telegram: черновик письма клиенту Ивану с предложением обсудить специальные условия; в квадратных скобках оставлены места для размера скидки и встречного условия">
+                  </a>
+                  <figcaption><span>02</span> Бот отвечает черновиком письма — остаётся подставить свои условия</figcaption>
+                </figure>
+              </div>
             </div>
             <div class="project-body">
               <span class="project-kicker">Telegram · Tool Calling</span>

@@ -891,7 +891,7 @@ section[id] { scroll-margin-top: 104px; }
 }
 .featured-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 20px;
 }
 .featured-case {
@@ -943,6 +943,58 @@ section[id] { scroll-margin-top: 104px; }
 .tool-flow--light li > span { border-color: #93bba3; background: #ffffff; color: var(--accent-link); }
 .tool-flow--light small { color: var(--text-muted); }
 .tool-flow--light code { color: var(--accent-link); }
+
+
+/* Скриншоты переписки с ботом вместо схемы */
+.bot-shots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+  max-width: 520px;
+  margin-inline: auto;
+}
+.bot-shot { min-width: 0; margin: 0; }
+.bot-shot a {
+  display: block;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 24%);
+  border-radius: 12px;
+  background: #cfe3d2;
+}
+.bot-shot a:focus-visible { outline-color: var(--accent-honey-btn); }
+.bot-shot img { display: block; width: 100%; height: auto; aspect-ratio: 720 / 1164; }
+.bot-shot figcaption { margin-top: 9px; color: #c4e1d2; font-size: 12px; line-height: 1.45; }
+.bot-shot figcaption span { margin-right: 4px; color: #bdf0d5; font-weight: 700; }
+
+/* На широком экране карточка прототипа — в строку: слева картинка, справа описание */
+@media (min-width: 993px) {
+  .featured-case { flex-direction: row; }
+  .featured-case .project-visual {
+    flex: 0 0 48%;
+    min-width: 0;
+    padding-inline: 20px;
+    border-right: 1px solid #dce5de;
+    border-bottom: 0;
+  }
+  .featured-case .project-visual--pipeline { padding-inline: 32px; }
+  .featured-case .project-body { min-width: 0; }
+}
+/* На телефоне скриншоты листаются вбок, чтобы текст в них оставался читаемым */
+@media (max-width: 560px) {
+  .bot-shots {
+    display: flex;
+    gap: 12px;
+    max-width: none;
+    width: auto;
+    margin-inline: -24px;
+    padding: 0 24px 6px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 24px;
+  }
+  .bot-shot { flex: 0 0 74%; scroll-snap-align: start; }
+}
 
 .project-body { display: flex; flex: 1; flex-direction: column; padding: 22px 24px; }
 .project-kicker {
