@@ -28,9 +28,9 @@
 <link rel="preload" href="assets/fonts/inter-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/manrope-cyrillic-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/fonts.css?v=20261126-14">
-<link rel="stylesheet" href="assets/css/styles.css?v=20261201-1">
+<link rel="stylesheet" href="assets/css/styles.css?v=20261201-2">
 <script src="assets/js/site.js?v=20261127-15" defer></script>
-<script type="module" src="assets/js/quiz.js?v=20261201-1"></script>
+<script type="module" src="assets/js/quiz.js?v=20261201-2"></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -124,7 +124,7 @@
         <p class="hero-audience"><strong>Для интернет-магазинов, сервисов и команд продаж:</strong> AI-консультанты по базе знаний (RAG), боты для заявок и интеграции с CRM.</p>
         <p class="hero-desc-premium">Ответы строго по вашим файлам без фантазий модели — без закрытых конструкторов, с проверкой демо до оплаты и передачей всех доступов.</p>
         <div class="hero-actions-premium">
-          <a href="#contact" class="btn-primary-premium">Оценка за 1 рабочий день <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a>
+          <a href="#contact" class="btn-primary-premium">Обсудить задачу <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a>
           <a href="#flagship" class="btn-secondary-hero">Посмотреть кейс <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14m-5-5 5 5 5-5"/></svg></a>
         </div>
         <p class="hero-reassurance">Подскажу, стоит ли вообще делать AI в вашем случае (если нет — скажу честно).</p>
@@ -358,7 +358,7 @@
             <div class="case-next-step">
               <h4>Для вашего магазина</h4>
               <p>Обсудим базу знаний, канал общения, передачу сложных вопросов человеку и критерии приёмки перед запуском.</p>
-              <a href="#project-quiz" class="case-text-link" data-quiz-task="AI-ассистент">Получить оценку задачи <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a>
+              <a href="#project-quiz" class="case-text-link" data-quiz-task="AI-ассистент">Обсудить похожую задачу <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a>
             </div>
           </aside>
         </div>
@@ -511,7 +511,7 @@
       <div class="section-heading">
         <span class="section-kicker">05 / Стоимость и формат запуска</span>
         <h2 class="section-title" id="pricing-title">Сначала — объём задачи. <br><span>Затем — стоимость и сроки.</span></h2>
-        <p class="section-description">Ориентиры для типовых форматов. Точную оценку подготовлю после разбора ваших документов, сценария и нужных интеграций.</p>
+        <p class="section-description">Ориентиры для типовых форматов. Точную стоимость назову после разбора ваших документов, сценария и нужных интеграций.</p>
       </div>
 
       <div class="pricing-grid pricing-grid--4">
@@ -526,7 +526,7 @@
             <li>Telegram-бот или API-связка</li>
             <li>Проверка и инструкция по запуску</li>
           </ul>
-          <a href="#project-quiz" class="btn-service" data-quiz-channel="Telegram" data-quiz-task="Автоматизация процесса">Рассчитать бота</a>
+          <a href="#project-quiz" class="btn-service" data-quiz-channel="Telegram" data-quiz-task="Автоматизация процесса">Обсудить бота</a>
         </article>
 
         <article class="price-card price-card--primary" data-reveal data-reveal-delay="60">
@@ -543,7 +543,7 @@
             <li>Защита от фантазий: ответ строго по базе и ссылка на источник</li>
             <li>Запуск в Telegram или в веб-интерфейсе</li>
           </ul>
-          <a href="#project-quiz" class="btn-service" data-quiz-task="AI-ассистент">Оценить ассистента</a>
+          <a href="#project-quiz" class="btn-service" data-quiz-task="AI-ассистент">Обсудить ассистента</a>
         </article>
 
         <article class="price-card" data-reveal data-reveal-delay="120">
@@ -575,8 +575,41 @@
         </article>
       </div>
 
+      <aside class="pricing-quick-form" id="quick-request" aria-labelledby="quick-title">
+        <div class="pricing-quick-text">
+          <span class="pricing-quick-kicker">Быстрая заявка</span>
+          <h3 id="quick-title">Не готовы читать дальше?</h3>
+          <p>Оставьте имя и контакт — свяжусь в течение 1 рабочего дня, задам 2–3 вопроса и назову вилку бюджета.</p>
+          <p class="pricing-quick-alt">Удобнее в мессенджере? <a href="https://t.me/olga_taz" target="_blank" rel="noopener noreferrer" data-goal="tg_click">Telegram</a> · <a href="tel:+79015552403" data-goal="phone_click">MAX</a></p>
+        </div>
+        <form class="pricing-quick-fields" id="quick-request-form" action="https://formspree.io/f/xqpqkqoj" method="POST" accept-charset="UTF-8">
+          <input type="hidden" name="_subject" value="Заявка с OGT (быстрая форма, блок цен)">
+          <input type="hidden" name="_next" value="https://ogtlab.com/thanks.html">
+          <input type="hidden" name="form_source" value="Блок «Стоимость» — быстрая форма">
+          <div hidden><label for="quick-website">Оставьте поле пустым</label><input id="quick-website" name="_gotcha" type="text" tabindex="-1" autocomplete="off"></div>
+          <div class="quick-field">
+            <label for="quick-name">Имя <span>необязательно</span></label>
+            <input id="quick-name" name="name" type="text" autocomplete="name" maxlength="80" placeholder="Как к вам обращаться">
+          </div>
+          <div class="quick-field">
+            <label for="quick-contact">Телефон, email или TG</label>
+            <input id="quick-contact" name="contact" type="text" inputmode="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="254" required aria-describedby="quick-contact-hint quick-contact-error" placeholder="email или @username">
+            <p class="quick-hint" id="quick-contact-hint">Номер, email, @username или t.me/… — как удобнее ответить.</p>
+            <p class="quick-error" id="quick-contact-error" hidden></p>
+          </div>
+          <div class="quick-consent">
+            <input id="quick-privacy" name="privacy" value="yes" type="checkbox" required aria-describedby="quick-privacy-error">
+            <label for="quick-privacy">Согласен(на) на обработку данных для ответа. <a href="privacy.html" target="_blank" rel="noopener noreferrer">Политика</a></label>
+          </div>
+          <p class="quick-error" id="quick-privacy-error" hidden></p>
+          <button type="submit" class="quick-submit" id="quick-submit"><span class="quick-spinner" aria-hidden="true"></span><span id="quick-submit-label">Отправить</span></button>
+          <p class="quick-error" id="quick-submit-error" role="alert" tabindex="-1" hidden></p>
+          <p class="quick-success" id="quick-success" role="status" tabindex="-1" hidden>Готово! Свяжусь в течение 1 рабочего дня (МСК).</p>
+        </form>
+      </aside>
+
       <ul class="pricing-terms" aria-label="Порядок сотрудничества">
-        <li>Первая оценка — бесплатно</li>
+        <li>Разбор задачи и вилка бюджета — бесплатно</li>
         <li>Договор с самозанятой (НПД) и безнал для юрлиц/ИП</li>
         <li>Чек «Мой налог» и 14 дней гарантии</li>
         <li>Код и доступы передаются заказчику</li>
@@ -723,7 +756,7 @@
         <form id="project-quiz" action="https://formspree.io/f/xqpqkqoj" method="POST" accept-charset="UTF-8" aria-describedby="quiz-lead">
           <p class="quiz-lead" id="quiz-lead">Достаточно имени и контакта — разберусь в деталях при ответе. Квалификацию можно уточнить по желанию.</p>
           <p class="quiz-prefill-banner" id="quiz-prefill-banner" hidden></p>
-          <input type="hidden" name="_subject" value="Заявка с OGT — оценка AI-разработки">
+          <input type="hidden" name="_subject" value="Заявка с OGT — обсуждение проекта">
           <input type="hidden" name="_next" value="https://ogtlab.com/thanks.html">
           <div hidden><label for="quiz-website">Оставьте поле пустым</label><input id="quiz-website" name="_gotcha" type="text" tabindex="-1" autocomplete="off"></div>
 
@@ -783,7 +816,7 @@
             <label for="quiz-privacy">Нажимая кнопку, я согласен(на) на обработку данных для ответа на заявку. <a href="privacy.html" target="_blank" rel="noopener noreferrer">Политика обработки данных</a>.</label>
           </div>
           <p class="quiz-field-error" id="quiz-privacy-error" hidden></p>
-          <p class="quiz-bottom-note">Оценку подготовлю лично — это не автоматический расчёт цены.</p>
+          <p class="quiz-bottom-note">Стоимость назову после короткого разбора задачи — калькулятора здесь нет.</p>
           <noscript><p class="quiz-hint">JavaScript выключен: заполните имя, контакт и отметьте согласие. Подтверждение отправки откроется на стороне сервиса обработки формы.</p></noscript>
         </form>
 

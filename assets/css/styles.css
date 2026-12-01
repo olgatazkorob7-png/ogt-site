@@ -1143,6 +1143,119 @@ section[id] { scroll-margin-top: 104px; }
 }
 .price-card--primary .btn-service:hover { background: var(--accent-emerald-dark); }
 
+/* Быстрая заявка рядом с ценами — для тех, кто не долистает до низа */
+.pricing-quick-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 26px 32px;
+  margin-top: 26px;
+  padding: 26px 28px;
+  border: 1px solid #cfe0d5;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #f6faf7, #ffffff 65%);
+  box-shadow: 0 10px 30px rgb(24 56 45 / 5%);
+}
+.pricing-quick-kicker {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--accent-link);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+}
+.pricing-quick-text h3 {
+  font: 800 clamp(19px, 2.2vw, 23px)/1.25 var(--font-heading);
+  letter-spacing: -0.4px;
+  color: var(--text-main);
+  margin-bottom: 8px;
+  text-wrap: balance;
+}
+.pricing-quick-text > p {
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.6;
+  max-width: 340px;
+}
+.pricing-quick-alt {
+  margin-top: 12px;
+  font-size: 13px !important;
+}
+.pricing-quick-alt a { font-weight: 600; }
+
+.pricing-quick-fields { display: grid; gap: 12px; min-width: 0; }
+.quick-field { min-width: 0; }
+.quick-field > label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 10px;
+  flex-wrap: wrap;
+  margin-bottom: 5px;
+  color: var(--text-main);
+  font-size: 13px;
+  font-weight: 600;
+}
+.quick-field > label > span { color: var(--text-muted); font-size: 11.5px; font-weight: 400; }
+.quick-field input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid #a8bfb1;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text-main);
+  font: 400 16px/1.5 var(--font-body);
+}
+.quick-field input::placeholder { color: #64746a; opacity: 1; }
+.quick-field input:focus { border-color: var(--accent-emerald); outline: 2px solid var(--accent-emerald); outline-offset: 1px; }
+.quick-field input[aria-invalid="true"] { border-color: #a82e25; }
+.quick-hint { margin-top: 5px; color: var(--text-muted); font-size: 11.5px; line-height: 1.45; }
+.quick-error { margin-top: 5px; color: #a12d25; font-size: 12px; line-height: 1.45; }
+.quick-consent { display: flex; align-items: flex-start; gap: 9px; }
+.quick-consent input { width: 17px; height: 17px; flex: 0 0 17px; margin-top: 2px; accent-color: var(--accent-emerald); }
+.quick-consent label { color: var(--text-muted); font-size: 12px; line-height: 1.5; cursor: pointer; }
+.quick-consent a { color: var(--accent-link); }
+.quick-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 2px;
+  border: 1px solid var(--accent-emerald);
+  border-radius: 9px;
+  background: var(--accent-emerald);
+  color: #fff;
+  font: 600 15px/1.4 var(--font-body);
+  cursor: pointer;
+  transition: background 150ms;
+}
+.quick-submit:hover { background: var(--accent-emerald-dark); }
+.quick-submit:disabled { cursor: wait; opacity: 0.7; }
+.quick-spinner {
+  display: none;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgb(255 255 255 / 40%);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: quiz-spin 800ms linear infinite;
+}
+.quick-submit.is-busy .quick-spinner { display: inline-block; }
+.quick-success {
+  padding: 11px 13px;
+  border: 1px solid #b9dfc9;
+  border-radius: 8px;
+  background: #edf8f1;
+  color: #17603f;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
 .pricing-terms {
   display: flex;
   flex-wrap: wrap;
@@ -1872,6 +1985,11 @@ section[id] { scroll-margin-top: 104px; }
     grid-template-columns: minmax(0, 1fr);
   }
   .footer-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+}
+
+@media (max-width: 860px) {
+  .pricing-quick-form { grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 22px 20px; }
+  .pricing-quick-text > p { max-width: none; }
 }
 
 @media (max-width: 640px) {
