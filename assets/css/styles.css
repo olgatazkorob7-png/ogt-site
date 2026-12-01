@@ -673,6 +673,16 @@ section[id] { scroll-margin-top: 104px; }
 .case-play svg { color: #fde68a; }
 .case-screen-link:hover .case-play { background: #0a4836; }
 .case-visual figcaption { margin-top: 10px; color: var(--text-muted); font-size: 12.5px; line-height: 1.55; }
+.case-answer-shot { margin-top: 18px; }
+.case-answer-shot a {
+  display: block;
+  overflow: hidden;
+  border: 1px solid #d8e1db;
+  border-radius: 12px;
+  background: #f9faf9;
+}
+.case-answer-shot img { display: block; width: 100%; height: auto; }
+.case-answer-shot figcaption strong { color: var(--text-main); }
 .case-facts { display: flex; align-items: center; list-style: none; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
 .case-facts li {
   padding: 5px 10px;
