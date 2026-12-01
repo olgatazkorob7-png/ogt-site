@@ -694,10 +694,15 @@
 
   <section class="section quiz-section" id="contact" tabindex="-1" aria-labelledby="contact-cta-title">
     <div class="container quiz-container">
+      <div class="quiz-header contact-heading">
+        <span class="quiz-eyebrow">Оставить заявку</span>
+        <h2 id="contact-cta-title">Свяжемся в течение 1 рабочего дня</h2>
+        <p>Достаточно имени и контакта — детали обсудим в переписке.</p>
+      </div>
       <div class="contact-fast-choice">
         <div class="contact-fast-card contact-fast-card--accent" data-reveal data-reveal-delay="0">
-          <span class="contact-fast-tag">Свяжемся за 1 рабочий день (МСК)</span>
-          <h2 id="contact-cta-title">Хотите запустить AI-консультанта, Telegram-бота или веб-сервис?</h2>
+          <span class="contact-fast-tag">Есть контакт? Пишите напрямую</span>
+          <h3>Обсудим проект в переписке</h3>
           <p>Пришлите 2–3 примера задач или клиентских вопросов в Telegram или MAX — разберу сценарий, честно подскажу оптимальную архитектуру и сориентирую по срокам и бюджету.</p>
           <div class="contact-fast-actions">
             <a href="https://t.me/olga_taz?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%9E%D0%BB%D1%8C%D0%B3%D0%B0%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20%28AI-%D0%B0%D1%81%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BD%D1%82%20%2F%20Telegram-%D0%B1%D0%BE%D1%82%20%2F%20%D0%B2%D0%B5%D0%B1-%D1%81%D0%B5%D1%80%D0%B2%D0%B8%D1%81%29.%20%D0%97%D0%B0%D0%B4%D0%B0%D1%87%D0%B0%3A%20" target="_blank" rel="noopener noreferrer" class="btn-fast-tg" data-goal="tg_click">
@@ -711,77 +716,75 @@
           </div>
           <p class="contact-fast-reassurance">Подскажу, стоит ли вообще делать AI в вашем случае (если нет — скажу честно).</p>
         </div>
-        <div class="contact-divider" aria-hidden="true"><span>или заполните короткую анкету (3 шага)</span></div>
+        <div class="contact-divider" aria-hidden="true"><span>или оставьте заявку</span></div>
       </div>
 
       <div class="lead-quiz" data-reveal data-reveal-delay="80">
-        <form id="project-quiz" action="https://formspree.io/f/xqpqkqoj" method="POST" accept-charset="UTF-8" aria-labelledby="quiz-title">
-          <div class="quiz-header">
-            <span class="quiz-eyebrow">Бесплатная оценка · 3 коротких шага</span>
-            <h2 id="quiz-title">Подберём решение <br>под вашу задачу</h2>
-            <p>Формат, направление задачи и контакт для ответа. Без обязательств.</p>
-          </div>
+        <form id="project-quiz" action="https://formspree.io/f/xqpqkqoj" method="POST" accept-charset="UTF-8" aria-describedby="quiz-lead">
+          <p class="quiz-lead" id="quiz-lead">Достаточно имени и контакта — разберусь в деталях при ответе. Квалификацию можно уточнить по желанию.</p>
           <p class="quiz-prefill-banner" id="quiz-prefill-banner" hidden></p>
-          <div class="quiz-progress" hidden>
-            <div class="quiz-progress-caption"><span id="quiz-step-text" aria-live="polite">Шаг 1 из 3</span><span>Формат / Задача / Контакт</span></div>
-            <div class="quiz-progress-track" role="progressbar" aria-label="Шаг анкеты" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" aria-valuetext="Шаг 1 из 3: формат"><span id="quiz-progress-fill"></span></div>
-          </div>
           <input type="hidden" name="_subject" value="Заявка с OGT — оценка AI-разработки">
           <input type="hidden" name="_next" value="https://ogtlab.com/thanks.html">
           <div hidden><label for="quiz-website">Оставьте поле пустым</label><input id="quiz-website" name="_gotcha" type="text" tabindex="-1" autocomplete="off"></div>
 
-          <fieldset class="quiz-step" data-quiz-step="0" aria-describedby="quiz-channel-error">
-            <legend tabindex="-1">Где должно работать решение?</legend>
-            <div class="quiz-options">
-              <label class="quiz-option"><input type="radio" name="channel" value="Telegram" required><span><strong>Telegram</strong><small>Бот или рабочий сценарий в мессенджере</small></span></label>
-              <label class="quiz-option"><input type="radio" name="channel" value="Сайт" required><span><strong>На сайте</strong><small>Чат, сервис или отдельное веб-приложение</small></span></label>
-              <label class="quiz-option"><input type="radio" name="channel" value="Несколько систем" required><span><strong>CRM / внутренний сервис</strong><small>Интеграции с API, базы данных и общий процесс</small></span></label>
-              <label class="quiz-option"><input type="radio" name="channel" value="Другое / пока не определено" required><span><strong>Другое или пока не знаю</strong><small>Помогите выбрать подходящий формат</small></span></label>
-            </div>
-            <p class="quiz-field-error" id="quiz-channel-error" hidden></p>
-          </fieldset>
+          <div class="quiz-field">
+            <label for="quiz-name">Имя <span>необязательно</span></label>
+            <input id="quiz-name" name="name" type="text" autocomplete="name" maxlength="80" aria-describedby="quiz-name-error" placeholder="Как к вам обращаться">
+            <p class="quiz-field-error" id="quiz-name-error" hidden></p>
+          </div>
 
-          <fieldset class="quiz-step" data-quiz-step="1" aria-describedby="quiz-task-error">
-            <legend tabindex="-1">Какую задачу решаем?</legend>
-            <div class="quiz-options">
-              <label class="quiz-option"><input type="radio" name="task" value="AI-ассистент" required><span><strong>AI-консультант и RAG-база знаний</strong><small>Поиск по документам, регламентам и каталогу со ссылкой на источник</small></span></label>
-              <label class="quiz-option"><input type="radio" name="task" value="Автоматизация процесса" required><span><strong>Telegram-бот и заявки</strong><small>Приём, фильтрация обращений и передача в CRM</small></span></label>
-              <label class="quiz-option"><input type="radio" name="task" value="Веб-приложение / MVP" required><span><strong>Веб-приложение или MVP</strong><small>Первая версия продукта или внутренний инструмент</small></span></label>
-              <label class="quiz-option"><input type="radio" name="task" value="Нужна консультация" required><span><strong>Пока нужна консультация</strong><small>Разберём задачу и выберем оптимальное решение</small></span></label>
-            </div>
-            <p class="quiz-field-error" id="quiz-task-error" hidden></p>
-          </fieldset>
+          <div class="quiz-field">
+            <label for="quiz-contact">Телефон, email или TG <span class="quiz-required">обязательно</span></label>
+            <input id="quiz-contact" name="contact" type="text" inputmode="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="254" required aria-describedby="quiz-contact-hint quiz-contact-error" placeholder="email или @username">
+            <p id="quiz-contact-hint" class="quiz-hint">Подойдёт номер, email, @username или ссылка t.me/username. Пишу в мессенджер, не звоню без согласования.</p>
+            <p class="quiz-field-error" id="quiz-contact-error" hidden></p>
+          </div>
 
-          <fieldset class="quiz-step" data-quiz-step="2">
-            <legend tabindex="-1">Куда прислать оценку?</legend>
-            <p class="quiz-summary" id="quiz-summary" hidden></p>
-            <div class="quiz-field">
-              <label for="quiz-contact">Telegram, MAX (телефон) или email <span class="quiz-required">обязательно</span></label>
-              <input id="quiz-contact" name="contact" type="text" inputmode="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="254" required aria-describedby="quiz-contact-hint quiz-contact-error" placeholder="@username, +7 901 555-24-03 или name@company.ru">
-              <p id="quiz-contact-hint" class="quiz-hint">Подойдёт @username, ссылка t.me/username, номер в MAX / телефон или email. Пишу в мессенджер, не звоню без согласования.</p>
-              <p class="quiz-field-error" id="quiz-contact-error" hidden></p>
+          <details class="quiz-qualify" id="quiz-qualify">
+            <summary><span class="quiz-qualify-label">Уточнить задачу, если хотите</span><span class="quiz-qualify-hint">необязательно</span></summary>
+            <div class="quiz-qualify-body">
+              <fieldset class="quiz-step" data-quiz-step="0" aria-describedby="quiz-channel-error">
+                <legend tabindex="-1">Где должно работать решение?</legend>
+                <div class="quiz-options">
+                  <label class="quiz-option"><input type="radio" name="channel" value="Telegram"><span><strong>Telegram</strong><small>Бот или рабочий сценарий в мессенджере</small></span></label>
+                  <label class="quiz-option"><input type="radio" name="channel" value="Сайт"><span><strong>На сайте</strong><small>Чат, сервис или отдельное веб-приложение</small></span></label>
+                  <label class="quiz-option"><input type="radio" name="channel" value="Несколько систем"><span><strong>CRM / внутренний сервис</strong><small>Интеграции с API, базы данных и общий процесс</small></span></label>
+                  <label class="quiz-option"><input type="radio" name="channel" value="Другое / пока не определено"><span><strong>Другое или пока не знаю</strong><small>Помогите выбрать подходящий формат</small></span></label>
+                </div>
+                <p class="quiz-field-error" id="quiz-channel-error" hidden></p>
+              </fieldset>
+
+              <fieldset class="quiz-step" data-quiz-step="1" aria-describedby="quiz-task-error">
+                <legend tabindex="-1">Какую задачу решаем?</legend>
+                <div class="quiz-options">
+                  <label class="quiz-option"><input type="radio" name="task" value="AI-ассистент"><span><strong>AI-консультант и RAG-база знаний</strong><small>Поиск по документам, регламентам и каталогу со ссылкой на источник</small></span></label>
+                  <label class="quiz-option"><input type="radio" name="task" value="Автоматизация процесса"><span><strong>Telegram-бот и заявки</strong><small>Приём, фильтрация обращений и передача в CRM</small></span></label>
+                  <label class="quiz-option"><input type="radio" name="task" value="Веб-приложение / MVP"><span><strong>Веб-приложение или MVP</strong><small>Первая версия продукта или внутренний инструмент</small></span></label>
+                  <label class="quiz-option"><input type="radio" name="task" value="Нужна консультация"><span><strong>Пока нужна консультация</strong><small>Разберём задачу и выберем оптимальное решение</small></span></label>
+                </div>
+                <p class="quiz-field-error" id="quiz-task-error" hidden></p>
+              </fieldset>
+
+              <div class="quiz-field quiz-field--message">
+                <label for="quiz-message">Пара слов о задаче <span>необязательно</span></label>
+                <textarea id="quiz-message" name="message" rows="3" maxlength="1500" aria-describedby="quiz-message-hint quiz-message-error" placeholder="Например: нужен чат-консультант по базе знаний магазина"></textarea>
+                <p id="quiz-message-hint" class="quiz-hint">До 1500 символов. Не указывайте пароли и данные ваших клиентов.</p>
+                <p class="quiz-field-error" id="quiz-message-error" hidden></p>
+              </div>
             </div>
-            <div class="quiz-field">
-              <label for="quiz-message">Пара слов о задаче <span>необязательно</span></label>
-              <textarea id="quiz-message" name="message" rows="3" maxlength="1500" aria-describedby="quiz-message-hint quiz-message-error" placeholder="Например: нужен чат-консультант по базе знаний магазина или Telegram-бот для квалификации заявок"></textarea>
-              <p id="quiz-message-hint" class="quiz-hint">До 1500 символов. Не указывайте пароли и данные ваших клиентов.</p>
-              <p class="quiz-field-error" id="quiz-message-error" hidden></p>
-            </div>
-            <div class="quiz-consent">
-              <input id="quiz-privacy" name="privacy" value="yes" type="checkbox" required aria-describedby="quiz-privacy-error">
-              <label for="quiz-privacy">Согласен(на) на обработку данных из анкеты для ответа на заявку. <a href="privacy.html" target="_blank" rel="noopener noreferrer">Политика обработки данных</a>.</label>
-            </div>
-            <p class="quiz-field-error" id="quiz-privacy-error" hidden></p>
-          </fieldset>
+          </details>
 
           <div class="quiz-submit-error" id="quiz-submit-error" role="alert" tabindex="-1" hidden></div>
           <div class="quiz-navigation">
-            <button type="button" class="quiz-back" id="quiz-back" hidden><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5m5 5-5-5 5-5"/></svg> Назад</button>
-            <button type="button" class="quiz-next" id="quiz-next" hidden>Далее <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></button>
-            <button type="submit" class="quiz-submit" id="quiz-submit"><span class="quiz-spinner" aria-hidden="true"></span><span id="quiz-submit-label">Отправить на оценку</span></button>
+            <button type="submit" class="quiz-submit" id="quiz-submit"><span class="quiz-spinner" aria-hidden="true"></span><span id="quiz-submit-label">Отправить</span></button>
           </div>
+          <div class="quiz-consent">
+            <input id="quiz-privacy" name="privacy" value="yes" type="checkbox" required aria-describedby="quiz-privacy-error">
+            <label for="quiz-privacy">Нажимая кнопку, я согласен(на) на обработку данных для ответа на заявку. <a href="privacy.html" target="_blank" rel="noopener noreferrer">Политика обработки данных</a>.</label>
+          </div>
+          <p class="quiz-field-error" id="quiz-privacy-error" hidden></p>
           <p class="quiz-bottom-note">Оценку подготовлю лично — это не автоматический расчёт цены.</p>
-          <noscript><p class="quiz-hint">JavaScript выключен: заполните все три раздела. Подтверждение отправки откроется на стороне сервиса обработки формы.</p></noscript>
+          <noscript><p class="quiz-hint">JavaScript выключен: заполните имя, контакт и отметьте согласие. Подтверждение отправки откроется на стороне сервиса обработки формы.</p></noscript>
         </form>
 
         <section class="quiz-success" id="quiz-success" aria-labelledby="quiz-success-title" tabindex="-1" hidden>
@@ -854,7 +857,7 @@
       <a href="https://t.me/olga_taz?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%9E%D0%BB%D1%8C%D0%B3%D0%B0%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20%D0%B8%20%D0%BF%D0%BE%D0%BB%D1%83%D1%87%D0%B8%D1%82%D1%8C%20%D0%BE%D1%86%D0%B5%D0%BD%D0%BA%D1%83.%20" target="_blank" rel="noopener noreferrer" data-goal="tg_click">Telegram: @olga_taz</a>
       <a href="tel:+79015552403" data-goal="phone_click">MAX / тел.: +7 (901) 555-24-03</a>
       <a href="mailto:olgatyahkorob@mail.ru" data-goal="email_click">olgatyahkorob@mail.ru</a>
-      <a href="#contact">Короткая анкета на оценку</a>
+      <a href="#contact">Оставить заявку</a>
     </div>
     <div class="footer-col">
       <div class="footer-title">Профессиональный профиль</div>
