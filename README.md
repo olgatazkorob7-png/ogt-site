@@ -25,7 +25,7 @@
 - **Задача:** отвечать покупателям по условиям доставки, возврата и характеристикам товаров строго по документации магазина со ссылкой на первоисточник и без выдумывания фактов при нехватке данных.
 - **Архитектура:** React + TypeScript, Express.js API, Gemini API с ограничением контекста и проверкой источников.
 - **Репозиторий:** [olgatazkorob7-png/tropa-document-consultant](https://github.com/olgatazkorob7-png/tropa-document-consultant)
-- **Живое демо:** [tropa-consultant.onrender.com](https://tropa-consultant.onrender.com) *(бесплатный инстанс Render просыпается за ~40 сек)*
+- **Живое демо:** [tropa-consult-olgatazkorob7.mia0.amvera.tech](https://tropa-consult-olgatazkorob7.mia0.amvera.tech/) · запасной адрес: [tropa-consultant.onrender.com](https://tropa-consultant.onrender.com) *(бесплатный инстанс Render просыпается за ~40 сек)*
 - **Резервное демо:** [Открыть приложение в Google AI Studio](https://ai.studio/apps/44ad70b3-39d6-491b-8838-77b6cf7378a2)
 
 ### 2. B2B Telegram-ассистент с вызовом функций (Function Calling)
