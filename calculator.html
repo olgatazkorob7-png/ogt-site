@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калькулятор пирога стены модульного здания — расчёт стоимости по слоям</title>
+<meta name="description" content="Послойный расчёт стоимости пирога стены модульного здания на металлокаркасе: параметры объекта, проёмы, 14 слоёв, справочник закупочных цен, наценка. Цена за м² и на весь объём, выгрузка сметы в CSV.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://ogtlab.com/calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Калькулятор пирога стены модульного здания">
+<meta property="og:description" content="Стоимость материалов стены по слоям, цена за м² и на весь объект. Живые формулы, справочник цен, наценка, выгрузка сметы.">
+<meta property="og:url" content="https://ogtlab.com/calculator.html">
+<meta property="og:image" content="https://ogtlab.com/assets/img/og-banner.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="preload" href="assets/fonts/inter-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/manrope-cyrillic-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="calculator.css">
+<script src="assets/js/wall-calc-engine.js" defer></script>
+<script src="calculator.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#calc-main">Перейти к расчёту</a>
+
+<header class="calc-header">
+  <div class="container calc-header__inner">
+    <a class="back-link" href="index.html#projects">← В портфолио</a>
+    <span class="brand-note">O.G.T. · инструменты для стройки</span>
+    <span class="badge">ВЕРСИЯ 1.0 · ЦЕНЫ ДЕМО</span>
+  </div>
+</header>
+
+<main id="calc-main" class="container">
+  <section class="calc-hero" aria-labelledby="page-title">
+    <p class="kicker">Модульные здания · металлокаркас</p>
+    <h1 class="calc-title" id="page-title">Калькулятор пирога стены: <span>послойно, за 5 минут</span></h1>
+    <p class="lead">Считает стоимость материалов стены по слоям — от профлиста до крепежа — и сразу показывает цену за квадратный метр и на весь объект. Один стандарт для всех: менеджер вводит параметры, руководитель проверяет цены и наценку.</p>
+    <ul class="hero-facts">
+      <li>Без макросов и установки</li>
+      <li>Живые формулы</li>
+      <li>Расчётные ячейки защищены</li>
+      <li>Данные остаются в браузере</li>
+    </ul>
+  </section>
+
+  <div class="calc-layout">
+    <div class="calc-main">
+
+      <section class="card card--object" aria-labelledby="object-title">
+        <div class="card-head">
+          <div>
+            <span class="step" aria-hidden="true">01</span>
+            <h2 class="card-title" id="object-title">Параметры объекта</h2>
+            <p class="card-sub">Площадь стен считается автоматически: длина × высота × количество стен минус проёмы.</p>
+          </div>
+        </div>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="obj-length">Длина стены, м</label>
+            <input class="input" id="obj-length" type="number" inputmode="decimal" min="0" max="300" step="0.1" value="6" data-object="length" aria-describedby="err-length">
+            <p class="field-error" id="err-length" hidden></p>
+          </div>
+          <div class="field">
+            <label for="obj-height">Высота стены, м</label>
+            <input class="input" id="obj-height" type="number" inputmode="decimal" min="0" max="30" step="0.1" value="3" data-object="height" aria-describedby="err-height">
+            <p class="field-error" id="err-height" hidden></p>
+          </div>
+          <div class="field">
+            <label for="obj-walls">Количество стен, шт.</label>
+            <input class="input" id="obj-walls" type="number" inputmode="numeric" min="1" max="100" step="1" value="4" data-object="walls" aria-describedby="err-walls">
+            <p class="field-error" id="err-walls" hidden></p>
+          </div>
+          <div class="field">
+            <label for="obj-markup">Наценка, %</label>
+            <input class="input" id="obj-markup" type="number" inputmode="decimal" min="0" max="500" step="1" value="15" data-object="markup" aria-describedby="err-markup hint-markup">
+            <p class="field-hint" id="hint-markup">Применяется к стоимости материалов</p>
+            <p class="field-error" id="err-markup" hidden></p>
+          </div>
+        </div>
+
+        <div class="geo-strip" aria-live="polite">
+          <div class="geo-item">
+            <span class="geo-label">Площадь стен</span>
+            <strong class="geo-value" id="geo-gross">—</strong>
+          </div>
+          <div class="geo-item">
+            <span class="geo-label">Проёмы</span>
+            <strong class="geo-value" id="geo-openings">—</strong>
+          </div>
+          <div class="geo-item geo-item--accent">
+            <span class="geo-label">Площадь нетто</span>
+            <strong class="geo-value" id="geo-net">—</strong>
+          </div>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-head">
+            <h3 class="subsection-title">Проёмы</h3>
+            <button class="btn btn--ghost" id="add-opening" type="button">+ Добавить проём</button>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table mini-table">
+              <caption class="sr-only">Проёмы в стенах: название, размеры, количество и площадь</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Название</th>
+                  <th scope="col">Ширина, м</th>
+                  <th scope="col">Высота, м</th>
+                  <th scope="col">Кол-во</th>
+                  <th scope="col">Площадь, м²</th>
+                  <th scope="col"><span class="sr-only">Действия</span></th>
+                </tr>
+              </thead>
+              <tbody id="openings-body"></tbody>
+              <tfoot>
+                <tr class="sum-row">
+                  <th scope="row" colspan="4">Итого проёмов</th>
+                  <td id="openings-total">—</td>
+                  <td></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+          <p class="hint">Проёмы вычитаются из площади стен. Стоимость самих окон и дверей в расчёт не входит.</p>
+        </div>
+      </section>
+
+      <section class="card card--layers" aria-labelledby="layers-title">
+        <div class="card-head">
+          <div>
+            <span class="step" aria-hidden="true">02</span>
+            <h2 class="card-title" id="layers-title">Слои пирога стены</h2>
+            <p class="card-sub">Базовый набор — 14 слоёв. Меняйте материалы, толщину и расход, добавляйте свободные строки под свою конструкцию.</p>
+          </div>
+          <div class="layer-tools">
+            <label class="inline-field" for="template-select">Шаблон пирога</label>
+            <select class="select" id="template-select"></select>
+            <button class="btn btn--primary" id="add-layer" type="button">+ Добавить слой</button>
+          </div>
+        </div>
+
+        <p class="scroll-hint" id="layers-scroll-hint">Таблица прокручивается по горизонтали →</p>
+        <section class="table-scroll table-scroll--wide" aria-label="Прокручиваемая таблица слоёв пирога" tabindex="0">
+          <table class="data-table layers-table" id="layers-table">
+            <caption class="sr-only">Слои пирога стены: материал, толщина, расход, цена, стоимость за м² и на весь объект</caption>
+            <colgroup>
+              <col class="w-index">
+              <col class="w-material">
+              <col class="w-number">
+              <col class="w-unit">
+              <col class="w-number">
+              <col class="w-price">
+              <col class="w-calc">
+              <col class="w-calc">
+              <col class="w-calc">
+              <col class="w-action">
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col" class="col-index">№</th>
+                <th scope="col" class="col-material">Материал слоя</th>
+                <th scope="col">Толщина, мм</th>
+                <th scope="col">Ед.</th>
+                <th scope="col">Расход на м²</th>
+                <th scope="col">Цена, ₽/ед.</th>
+                <th scope="col" class="col-calc">Стоимость, ₽/м² <span class="calc-tag">расчёт</span></th>
+                <th scope="col" class="col-calc">Объём на объект <span class="calc-tag">расчёт</span></th>
+                <th scope="col" class="col-calc">Стоимость на объект, ₽ <span class="calc-tag">расчёт</span></th>
+                <th scope="col"><span class="sr-only">Удалить слой</span></th>
+              </tr>
+            </thead>
+            <tbody id="layers-body"></tbody>
+            <tfoot>
+              <tr class="sum-row">
+                <th scope="row" colspan="2">Итого по пирогу</th>
+                <td id="sum-thickness">—</td>
+                <td colspan="3"></td>
+                <td id="sum-per-m2">—</td>
+                <td></td>
+                <td id="sum-total">—</td>
+                <td></td>
+              </tr>
+            </tfoot>
+          </table>
+        </section>
+        <p class="hint hint--lock">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          Ячейки со стоимостью, объёмом и итогами защищены: их нельзя перезаписать, они пересчитываются из исходных данных. Смена шаблона заменит текущий список слоёв.
+        </p>
+      </section>
+
+      <section class="card card--prices" aria-labelledby="prices-title">
+        <div class="card-head">
+          <div>
+            <span class="step" aria-hidden="true">03</span>
+            <h2 class="card-title" id="prices-title">Справочник цен</h2>
+            <p class="card-sub">Закупочные цены и материалы. Правка цены сразу пересчитывает все слои, где материал используется.</p>
+          </div>
+          <div class="tools">
+            <label class="inline-field" for="material-search">Поиск материала</label>
+            <input class="input input--search" id="material-search" type="search" placeholder="Например, вата" autocomplete="off">
+            <label class="inline-field" for="price-date">Прайс-лист от</label>
+            <input class="input input--date" id="price-date" type="date">
+            <button class="btn btn--primary" id="add-material" type="button">+ Материал</button>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="data-table dir-table">
+            <caption class="sr-only">Справочник материалов: наименование, единица измерения, закупочная цена и толщина</caption>
+            <thead>
+              <tr>
+                <th scope="col">Наименование</th>
+                <th scope="col">Ед.</th>
+                <th scope="col">Цена закуп., ₽</th>
+                <th scope="col">Толщина, мм</th>
+                <th scope="col">В слоях</th>
+                <th scope="col"><span class="sr-only">Удалить материал</span></th>
+              </tr>
+            </thead>
+            <tbody id="materials-body"></tbody>
+          </table>
+        </div>
+        <p class="hint">Своя цена в слое важнее справочника. Кнопка ↺ в таблице слоёв возвращает цену из справочника.</p>
+      </section>
+
+      <details class="card card--docs" id="calc-docs">
+        <summary class="docs-summary">
+          <span class="step" aria-hidden="true">04</span>
+          <span>
+            <span class="card-title">Формулы, инструкция и зоны ответственности</span>
+            <span class="card-sub">Что именно считает калькулятор и как проверить результат.</span>
+          </span>
+        </summary>
+        <div class="docs-body">
+          <div class="docs-grid">
+            <div>
+              <h3 class="docs-title">Формулы</h3>
+              <dl class="formula-list">
+                <div><dt>Площадь стен</dt><dd>L × H × N − проёмы</dd></div>
+                <div><dt>Проёмы</dt><dd>Σ (ширина × высота × количество)</dd></div>
+                <div><dt>Слой, ₽/м²</dt><dd>расход на м² × цена за единицу</dd></div>
+                <div><dt>Слой, ₽ на объект</dt><dd>₽/м² × площадь нетто</dd></div>
+                <div><dt>Себестоимость, ₽/м²</dt><dd>Σ всех слоёв</dd></div>
+                <div><dt>Цена для клиента</dt><dd>себестоимость × (1 + наценка / 100)</dd></div>
+                <div><dt>Итого на объект</dt><dd>цена ₽/м² × площадь нетто</dd></div>
+              </dl>
+            </div>
+            <div>
+              <h3 class="docs-title">Порядок работы</h3>
+              <ol class="steps-list">
+                <li><b>Параметры объекта.</b> Длина, высота, количество стен, проёмы и наценка. Площадь нетто появится сразу.</li>
+                <li><b>Слои.</b> Выберите шаблон пирога и скорректируйте материалы, толщину и расход. Свободные строки — для нестандартных решений.</li>
+                <li><b>Цены.</b> Обновите закупочные цены в справочнике и дату прайс-листа. Скачайте смету в CSV или распечатайте в PDF.</li>
+              </ol>
+              <h3 class="docs-title">Кто за что отвечает</h3>
+              <ul class="roles-list">
+                <li><b>Менеджер</b> — параметры объекта, шаблон и расходы материалов.</li>
+                <li><b>Руководитель</b> — закупочные цены справочника и наценка.</li>
+              </ul>
+            </div>
+          </div>
+          <p class="docs-note">Надёжность: формулы находятся только в защищённых ячейках, ввод проверяется сразу, отрицательные значения не принимаются. Калькулятор работает без макросов, без установки и без интернета; результат автосохраняется в браузере этого компьютера. Для передачи расчёта используйте CSV или печать.</p>
+        </div>
+      </details>
+
+    </div>
+
+    <aside class="summary" id="summary" aria-labelledby="summary-title">
+      <div class="summary-head">
+        <p class="kicker">Итог расчёта</p>
+        <h2 class="summary-title" id="summary-title">Стоимость пирога</h2>
+        <p class="live"><span class="live-dot" aria-hidden="true"></span>Пересчитывается на лету</p>
+      </div>
+
+      <div class="summary-primary">
+        <span class="summary-label">Цена для клиента, ₽/м²</span>
+        <strong class="summary-price" id="sum-price-m2">—</strong>
+        <span class="summary-label">Итого на объект</span>
+        <strong class="summary-total" id="sum-price-total">—</strong>
+      </div>
+
+      <dl class="summary-list">
+        <div><dt>Площадь стен (брутто)</dt><dd id="sum-gross">—</dd></div>
+        <div><dt>Проёмы</dt><dd id="sum-openings">—</dd></div>
+        <div><dt>Площадь нетто</dt><dd id="sum-net">—</dd></div>
+        <div><dt>Толщина пирога</dt><dd id="sum-thickness-side">—</dd></div>
+        <div><dt>Материалы, ₽/м²</dt><dd id="sum-materials-m2">—</dd></div>
+        <div><dt>Наценка</dt><dd id="sum-markup">—</dd></div>
+        <div><dt>Наценка на объект</dt><dd id="sum-profit">—</dd></div>
+      </dl>
+
+      <div class="breakdown">
+        <h3 class="breakdown-title">Структура затрат</h3>
+        <div id="breakdown-bars"></div>
+      </div>
+
+      <div class="summary-actions">
+        <button class="btn btn--primary" id="export-csv" type="button">Скачать смету (CSV)</button>
+        <button class="btn" id="print" type="button">Печать / PDF</button>
+        <button class="btn btn--danger" id="reset" type="button">Сбросить к исходным</button>
+      </div>
+      <p class="autosave" id="autosave-status" role="status">Автосохранение в этом браузере</p>
+      <div class="issues" id="issues" role="status" aria-live="polite"></div>
+    </aside>
+  </div>
+</main>
+
+<p class="print-only print-meta" id="print-meta"></p>
+
+<footer class="calc-footer">
+  <div class="container calc-footer__inner">
+    <p>Демонстрационный инструмент · цены ориентировочные, перед коммерческим предложением обновите справочник.</p>
+    <p><a href="index.html#projects">Портфолио O.G.T.</a> · <a href="privacy.html">Политика конфиденциальности</a></p>
+  </div>
+</footer>
+
+<a class="mobile-total" href="#summary" aria-label="Перейти к итогам расчёта">
+  <span>Итого на объект<br><strong id="mobile-total">—</strong></span>
+  <span class="mobile-price"><span id="mobile-price">—</span><br>за м²</span>
+</a>
+
+<noscript>
+  <div class="noscript">Для работы калькулятора включите JavaScript. Все расчёты выполняются в браузере, данные никуда не отправляются.</div>
+</noscript>
+</body>
+</html>
